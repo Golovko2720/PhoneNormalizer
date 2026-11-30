@@ -50,7 +50,12 @@ std::string normalizePhone(const std::string& raw)
             cleaned.substr(11, 2);
     }
 
-    return cleaned;
+    if (cleaned.size() < 10 || cleaned.size() > 13)
+    {
+        return "Помилка: неправильна кількість цифр (очікується 10 цифр у форматі 0XX... або 12 цифр у форматі +380...).";
+    }
+
+    return "Помилка: підтримуються лише українські номери (формати 0XX..., 380... або +380...).";
 }
 
 int main()
