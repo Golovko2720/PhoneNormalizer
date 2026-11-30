@@ -11,7 +11,16 @@ int main()
     std::string input;
     std::getline(std::cin, input);
 
-    std::cout << "Âè ââåëè: " << input << std::endl;
+    std::string cleaned;
+    for (char c : input)
+    {
+        if (c != ' ' && c != '-' && c != '(' && c != ')')
+        {
+            cleaned += c;
+        }
+    }
+
+    std::cout << "Î÷èùåíèé íîìåğ: " << cleaned << std::endl;
 
     return 0;
 }
