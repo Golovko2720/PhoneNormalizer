@@ -2,6 +2,19 @@
 #include <string>
 #include <windows.h>
 
+std::string normalizePhone(const std::string& raw)
+{
+    std::string cleaned;
+    for (char c : raw)
+    {
+        if (c != ' ' && c != '-' && c != '(' && c != ')')
+        {
+            cleaned += c;
+        }
+    }
+    return cleaned;
+}
+
 int main()
 {
     SetConsoleCP(1251);
@@ -11,16 +24,7 @@ int main()
     std::string input;
     std::getline(std::cin, input);
 
-    std::string cleaned;
-    for (char c : input)
-    {
-        if (c != ' ' && c != '-' && c != '(' && c != ')')
-        {
-            cleaned += c;
-        }
-    }
-
-    std::cout << "Очищений номер: " << cleaned << std::endl;
+    std::cout << "Результат: " << normalizePhone(input) << std::endl;
 
     return 0;
 }
