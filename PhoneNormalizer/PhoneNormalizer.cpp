@@ -1,16 +1,35 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 #include <windows.h>
 
 std::string normalizePhone(const std::string& raw)
 {
     std::string cleaned;
-    for (char c : raw)
+    for (size_t i = 0; i < raw.size(); ++i)
     {
-        if (c != ' ' && c != '-' && c != '(' && c != ')')
+        char c = raw[i];
+        if (c == ' ' || c == '-' || c == '(' || c == ')')
+        {
+            continue;
+        }
+        if (c == '+' && cleaned.empty())
         {
             cleaned += c;
         }
+        else if (std::isdigit(static_cast<unsigned char>(c)))
+        {
+            cleaned += c;
+        }
+        else
+        {
+            return "Помилка: номер містить неприпустимі символи (дозволено лише цифри, +, пробіли, дужки та дефіси).";
+        }
+    }
+
+    if (cleaned.empty() || cleaned == "+")
+    {
+        return "Помилка: не введено жодної цифри номера.";
     }
 
     if (cleaned.size() == 10 && cleaned[0] == '0')
