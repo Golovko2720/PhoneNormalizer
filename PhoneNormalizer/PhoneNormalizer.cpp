@@ -12,6 +12,16 @@ std::string normalizePhone(const std::string& raw)
             cleaned += c;
         }
     }
+
+    if (cleaned.size() == 10 && cleaned[0] == '0')
+    {
+        cleaned = "+38" + cleaned;
+    }
+    else if (cleaned.size() == 12 && cleaned.substr(0, 3) == "380")
+    {
+        cleaned = "+" + cleaned;
+    }
+
     return cleaned;
 }
 
